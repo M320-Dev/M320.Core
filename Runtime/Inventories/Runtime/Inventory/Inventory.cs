@@ -36,7 +36,11 @@ namespace M320.Inventories
         }
         public bool Unregister(TKey key)
         {
-            if (!_entries.Remove(key, out var value)) return false;
+            return Unregister(key, out _);
+        }
+        public virtual bool Unregister(TKey key, out TValue value)
+        {
+            if (!_entries.Remove(key, out value)) return false;
 
             Unregistered?.Invoke(key, value);
 

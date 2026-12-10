@@ -31,7 +31,6 @@ namespace M320.Inventories
 
             if (_entries.TryGetValue(countable, out int count))
             {
-
                 amount = Math.Min(amount, int.MaxValue - count);
                 if (amount == 0) return 0;
 
@@ -66,9 +65,18 @@ namespace M320.Inventories
 
         public override bool Register(T countable, int count)
         {
-            if (count > 0 || count == 0 && RetainEmptyEntries) return base.Register(countable, count);
+            if (count < 0 || (count == 0 && !RetainEmptyEntries)) return false;
+            if (!base.Register(countable, count)) return false;
 
-            return false;
+            if (count > 0) Added?.Invoke(countable, 0, count);
+            return true;
+        }
+        public override bool Unregister(T countable, out int count)
+        {
+            if (!base.Unregister(countable, out count)) return false;
+
+            if (count > 0) Subtracted?.Invoke(countable, count, 0);
+            return true;
         }
     }
 }
