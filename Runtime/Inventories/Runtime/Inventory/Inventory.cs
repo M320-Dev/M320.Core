@@ -1,16 +1,28 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 
 namespace M320.Inventories
 {
     public class Inventory<TKey, TValue> : IInventory<TKey, TValue>
     {
+        protected readonly Dictionary<TKey, TValue> _entries = new();
+
+        #region Events
+
         public event Action<TKey, TValue> Registered;
         public event Action<TKey, TValue> Unregistered;
         public event Action<TKey, TValue, TValue> Changed;
 
-        protected readonly Dictionary<TKey, TValue> _entries = new();
-        public IReadOnlyDictionary<TKey, TValue> Entries => _entries;
+        #endregion
+
+        #region Properties
+
+        public IEnumerable<TKey> Keys => _entries.Keys;
+        public IEnumerable<TValue> Values => _entries.Values;
+        public int Count => _entries.Count;
+
+        #endregion
 
         public TValue this[TKey key] => _entries[key];
 
@@ -35,5 +47,27 @@ namespace M320.Inventories
         {
             Changed?.Invoke(key, previousValue, currentValue);
         }
+
+        public bool ContainsKey(TKey key)
+        {
+            return _entries.ContainsKey(key);
+        }
+        public bool TryGetValue(TKey key, out TValue value)
+        {
+            return _entries.TryGetValue(key, out value);
+        }
+
+        #region Get Enumerator
+
+        public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator()
+        {
+            return _entries.GetEnumerator();
+        }
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+
+        #endregion
     }
 }

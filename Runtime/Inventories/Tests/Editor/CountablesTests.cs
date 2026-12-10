@@ -71,7 +71,7 @@ namespace M320.Inventories.Tests.Editor
             Assert.That(countables["Apple"], Is.EqualTo(count));
 
             Assert.That(countables.Subtract("Apple", subtract), Is.EqualTo(count));
-            Assert.That(countables.Entries.ContainsKey("Apple"), Is.False);
+            Assert.That(countables.ContainsKey("Apple"), Is.False);
         }
     }
 }
