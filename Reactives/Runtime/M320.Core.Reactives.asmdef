@@ -1,0 +1,14 @@
+{
+    "name": "M320.Core.Reactives",
+    "rootNamespace": "M320.Core.Reactives",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
