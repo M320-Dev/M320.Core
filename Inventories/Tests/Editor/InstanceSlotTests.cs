@@ -3,8 +3,31 @@ using System;
 
 namespace M320.Core.Inventories.Tests.Editor
 {
-    public sealed class InstanceSlotTests 
+    public sealed class InstanceSlotTests
     {
+        private class Definition : IDefinition
+        {
+            public int MaxStack { get; }
+
+            public bool IsStackable => MaxStack > 1;
+
+            public Definition(int maxStack = 1)
+            {
+                if (maxStack < 1) throw new ArgumentOutOfRangeException(nameof(maxStack), maxStack, "MaxStack must be positive.");
+
+                MaxStack = maxStack;
+            }
+        }
+        private class Instance : IInstance<Definition>
+        {
+            public Definition Definition { get; }
+
+            public Instance(Definition definition)
+            {
+                Definition = definition;
+            }
+        }
+
         [Test]
         public void Empty()
         {
@@ -40,29 +63,6 @@ namespace M320.Core.Inventories.Tests.Editor
             Assert.That(slot.RemoveAt(0), Is.True);
             Assert.That(slot.IsEmpty, Is.True);
             Assert.That(removed, Is.EqualTo(instance));
-        }
-
-        private class Instance : IInstance<Definition>
-        {
-            public Definition Definition { get; }
-
-            public Instance(Definition definition)
-            {
-                Definition = definition;
-            }
-        }
-        private class Definition : IDefinition
-        {
-            public int MaxStack { get; }
-
-            public bool IsStackable => MaxStack > 1;
-
-            public Definition(int maxStack = 1)
-            {
-                if (maxStack < 1) throw new ArgumentOutOfRangeException(nameof(maxStack), maxStack, "MaxStack must be positive.");
-
-                MaxStack = maxStack;
-            }
         }
     }
 }
