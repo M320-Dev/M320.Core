@@ -1,3 +1,4 @@
+using M320.Core.Delegates;
 using System;
 using System.Collections.Generic;
 
@@ -23,7 +24,7 @@ namespace M320.Core.Reactives
             return true;
         }
 
-        public event Action<T, T> Changed;
+        public event ChangeHandler<T> Changed;
 
         public Reactive(T value)
         {

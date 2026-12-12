@@ -1,4 +1,4 @@
-using System;
+using M320.Core.Delegates;
 
 namespace M320.Core.Reactives
 {
@@ -6,6 +6,6 @@ namespace M320.Core.Reactives
     {
         T Value { get; }
 
-        event Action<T, T> Changed;
+        event ChangeHandler<T> Changed;
     }
 }

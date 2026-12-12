@@ -4,6 +4,7 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
+        "M320.Core.Delegates",
         "M320.Core.Reactives"
     ],
     "includePlatforms": [

@@ -1,7 +1,9 @@
 {
     "name": "M320.Core.Reactives",
     "rootNamespace": "M320.Core.Reactives",
-    "references": [],
+    "references": [
+        "GUID:d1f6a9a19cdd2ce46850051f7c80a829"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

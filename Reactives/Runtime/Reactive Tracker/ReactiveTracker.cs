@@ -1,3 +1,4 @@
+using M320.Core.Delegates;
 using System;
 using System.Collections.Generic;
 
@@ -17,7 +18,7 @@ namespace M320.Core.Reactives
             return Reactive.SetValue(value);
         }
 
-        public event Action<TValue, TValue> Changed;
+        public event ChangeHandler<TValue> Changed;
 
         public ReactiveTracker(TValue value) : this((IReactive<TValue>)new Reactive<TValue>(value)) { }
         public ReactiveTracker(IReactive<TValue> reactive)
