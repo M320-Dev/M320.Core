@@ -1,0 +1,17 @@
+{
+    "name": "M320.Core.Stats",
+    "rootNamespace": "M320.Core.Stats",
+    "references": [
+        "GUID:d1f6a9a19cdd2ce46850051f7c80a829",
+        "GUID:d4e3769e5c7a431438d1a24747eeaf04"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
