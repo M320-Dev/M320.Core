@@ -54,7 +54,7 @@ namespace M320.Core.Values
         }
         public static void ThrowIfValueOutOfRange(int value, int min, int max)
         {
-            if (value < min || value > max) return;
+            if (value >= min && value <= max) return;
 
             throw new ArgumentOutOfRangeException(nameof(value), value, "Value must be within range.");
         }
@@ -116,7 +116,7 @@ namespace M320.Core.Values
         }
         public static void ThrowIfValueOutOfRange(float value, float min, float max)
         {
-            if (value < min || value > max) return;
+            if (value >= min && value <= max) return;
 
             throw new ArgumentOutOfRangeException(nameof(value), value, "Value must be within range.");
         }
