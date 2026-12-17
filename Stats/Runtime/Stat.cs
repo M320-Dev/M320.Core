@@ -7,6 +7,8 @@ namespace M320.Core.Stats
 {
     public class Stat
     {
+        #region Base
+
         private readonly Reactive<float> _base;
         public float Base 
         {
@@ -14,13 +16,48 @@ namespace M320.Core.Stats
             set => _base.Value = value;
         }
 
+        #endregion
+
+        #region Modifiers
+
         private readonly List<StatModifier> _modifiers = new();
         public IReadOnlyList<StatModifier> Modifiers => _modifiers;
 
+        #endregion
+
+        #region Dirty
+
+        public bool IsDirty { get; private set; }
+        public bool SetDirty(bool dirty)
+        {
+            if (IsDirty == dirty) return false;
+
+            IsDirty = dirty;
+
+            Dirtied?.Invoke(dirty);
+
+            return true;
+        }
+
+        #endregion
+
+        #region Value
+
+        private float _value;
+        public float Value => GetValue();
+        private float GetValue()
+        {
+            RecalulateValue();
+            return _value;
+        }
+
+        #endregion
+
         #region Events
 
-        public event ChangeHandler<float> BaseChanged;
+        public event Action<bool> Dirtied;
 
+        public event ChangeHandler<float> BaseChanged;
         public event ChangeHandler<float> ValueRecaluated;
 
         public event Action<StatModifier> ModifierAdded;
@@ -54,7 +91,7 @@ namespace M320.Core.Stats
 
             reactive.Changed += (p, c) =>
             {
-                IsDirty = true;
+                SetDirty(true);
 
                 BaseChanged?.Invoke(p, c);
             };
@@ -64,24 +101,10 @@ namespace M320.Core.Stats
 
         #endregion
 
-        #region Value
-
-        private float _value;
-        public float Value => GetValue();
-        private float GetValue() 
-        {
-            RecalulateValue();
-            return _value;
-        }
-
-        #endregion
-
-        public bool IsDirty { get; private set; }
-
         private void RecalulateValue()
         {
             if (!IsDirty) return;
-            IsDirty = false;
+            SetDirty(false);
 
             float flatSum = 0f;
             float percentSum = 0f;
@@ -109,7 +132,7 @@ namespace M320.Core.Stats
         {
             _modifiers.Add(modifier);
 
-            IsDirty = true;
+            SetDirty(true);
 
             ModifierAdded?.Invoke(modifier);
         }
@@ -117,7 +140,7 @@ namespace M320.Core.Stats
         {
             if (!_modifiers.Remove(modifier)) return false;
 
-            IsDirty = true;
+            SetDirty(true);
 
             ModifierRemoved?.Invoke(modifier);
 
