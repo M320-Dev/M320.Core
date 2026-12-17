@@ -1,11 +1,11 @@
-using System;
+using M320.Core.Delegates;
 
 namespace M320.Core.Inventories
 {
     public interface IReadOnlyCountables<T> : IReadOnlyInventory<T, int>
     {
-        event Action<T, int, int> Added;
-        event Action<T, int, int> Subtracted;
+        event ChangeHandler<T, int> Added;
+        event ChangeHandler<T, int> Subtracted;
 
         bool RetainEmptyEntries { get; }
     }

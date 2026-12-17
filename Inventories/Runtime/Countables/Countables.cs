@@ -1,3 +1,4 @@
+using M320.Core.Delegates;
 using M320.Core.Values;
 using System;
 
@@ -7,8 +8,8 @@ namespace M320.Core.Inventories
     {
         public bool RetainEmptyEntries { get; }
 
-        public event Action<T, int, int> Added;
-        public event Action<T, int, int> Subtracted;
+        public event ChangeHandler<T, int> Added;
+        public event ChangeHandler<T, int> Subtracted;
 
         public Countables(bool retainEmptyEntries)
         {

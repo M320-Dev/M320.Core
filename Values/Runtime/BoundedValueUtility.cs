@@ -24,8 +24,8 @@ namespace M320.Core.Values
 
         public static int Change(ref int value, int amount, int min, int max)
         {
-            if (min > max) throw new ArgumentException("Min must not be greater than Max.");
-            if (value < min || value > max) throw new ArgumentOutOfRangeException(nameof(value), value, "Value must be within bounds.");
+            ThrowIfRangeNotValid(min, max);
+            ThrowIfValueOutOfRange(value, min, max);
 
             int previousValue = value;
             
@@ -44,6 +44,19 @@ namespace M320.Core.Values
             if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
 
             return -Change(ref value, -amount, min, int.MaxValue);
+        }
+
+        public static void ThrowIfRangeNotValid(int min, int max) 
+        {
+            if (min <= max) return;
+
+            throw new ArgumentException("Min must not be greater than Max.");
+        }
+        public static void ThrowIfValueOutOfRange(int value, int min, int max)
+        {
+            if (value < min || value > max) return;
+
+            throw new ArgumentOutOfRangeException(nameof(value), value, "Value must be within range.");
         }
 
         #endregion
@@ -73,8 +86,8 @@ namespace M320.Core.Values
             if (!float.IsFinite(amount)) throw new ArgumentOutOfRangeException(nameof(amount), amount, "Amount must be finite.");
             if (!float.IsFinite(value)) throw new ArgumentOutOfRangeException(nameof(value), value, "Value must be finite.");
 
-            if (min > max) throw new ArgumentException("Min must not be greater than Max.");
-            if (value < min || value > max) throw new ArgumentOutOfRangeException(nameof(value), value, "Value must be within bounds.");
+            ThrowIfRangeNotValid(min, max);
+            ThrowIfValueOutOfRange(value, min, max);
 
             float previousValue = value;
 
@@ -93,6 +106,19 @@ namespace M320.Core.Values
             if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
 
             return -Change(ref value, -amount, min, float.MaxValue);
+        }
+
+        public static void ThrowIfRangeNotValid(float min, float max)
+        {
+            if (min <= max) return;
+
+            throw new ArgumentException("Min must not be greater than Max.");
+        }
+        public static void ThrowIfValueOutOfRange(float value, float min, float max)
+        {
+            if (value < min || value > max) return;
+
+            throw new ArgumentOutOfRangeException(nameof(value), value, "Value must be within range.");
         }
 
         #endregion

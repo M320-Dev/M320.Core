@@ -9,7 +9,7 @@ namespace M320.Core.Stats.Tests.Editor
         {
             Stat stat = baseValue;
 
-            Assert.That(stat.BaseValue, Is.EqualTo(baseValue));
+            Assert.That(stat.Base, Is.EqualTo(baseValue));
             Assert.That(stat.Value, Is.EqualTo(baseValue));
         }
 
@@ -18,7 +18,7 @@ namespace M320.Core.Stats.Tests.Editor
         {
             Stat stat = baseValue;
 
-            Assert.That(stat.BaseValue, Is.EqualTo(baseValue));
+            Assert.That(stat.Base, Is.EqualTo(baseValue));
             Assert.That(stat.Value, Is.EqualTo(baseValue));
 
             StatModifier modifier = new(StatModifierType.Flat, modifierValue);
@@ -26,7 +26,7 @@ namespace M320.Core.Stats.Tests.Editor
 
             Assert.That(stat.Modifiers[0], Is.EqualTo(modifier));
 
-            Assert.That(stat.BaseValue, Is.EqualTo(baseValue));
+            Assert.That(stat.Base, Is.EqualTo(baseValue));
             Assert.That(stat.Value, Is.EqualTo(baseValue + modifierValue));
         }
 
@@ -35,7 +35,7 @@ namespace M320.Core.Stats.Tests.Editor
         {
             Stat stat = baseValue;
 
-            Assert.That(stat.BaseValue, Is.EqualTo(baseValue));
+            Assert.That(stat.Base, Is.EqualTo(baseValue));
             Assert.That(stat.Value, Is.EqualTo(baseValue));
 
             StatModifier modifier = new(StatModifierType.Percent, modifierValue);
@@ -43,7 +43,7 @@ namespace M320.Core.Stats.Tests.Editor
 
             Assert.That(stat.Modifiers[0], Is.EqualTo(modifier));
 
-            Assert.That(stat.BaseValue, Is.EqualTo(baseValue));
+            Assert.That(stat.Base, Is.EqualTo(baseValue));
             Assert.That(stat.Value, Is.EqualTo(baseValue * (1f + modifierValue)));
         }
 
@@ -56,7 +56,7 @@ namespace M320.Core.Stats.Tests.Editor
 
             Assert.That(stat.Modifiers[0], Is.EqualTo(modifier));
 
-            Assert.That(stat.BaseValue, Is.EqualTo(baseValue));
+            Assert.That(stat.Base, Is.EqualTo(baseValue));
             Assert.That(stat.Value, Is.EqualTo(baseValue + modifierValue));
         }
 
@@ -69,7 +69,7 @@ namespace M320.Core.Stats.Tests.Editor
 
             Assert.That(stat.Modifiers[0], Is.EqualTo(modifier));
 
-            Assert.That(stat.BaseValue, Is.EqualTo(baseValue));
+            Assert.That(stat.Base, Is.EqualTo(baseValue));
             Assert.That(stat.Value, Is.EqualTo(baseValue * (1f + modifierValue)));
         }
     }

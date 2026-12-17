@@ -7,11 +7,11 @@ namespace M320.Core.Stats
 {
     public class Stat
     {
-        private readonly Reactive<float> _baseValue;
-        public float BaseValue 
+        private readonly Reactive<float> _base;
+        public float Base 
         {
-            get => _baseValue;
-            set => _baseValue.Value = value;
+            get => _base;
+            set => _base.Value = value;
         }
 
         private readonly List<StatModifier> _modifiers = new();
@@ -19,7 +19,7 @@ namespace M320.Core.Stats
 
         #region Events
 
-        public event ChangeHandler<float> BaseValueChanged;
+        public event ChangeHandler<float> BaseChanged;
 
         public event ChangeHandler<float> ValueRecaluated;
 
@@ -34,7 +34,7 @@ namespace M320.Core.Stats
             : this(baseValue, (IEnumerable<StatModifier>)modifiers) { }
         public Stat(float baseValue, IEnumerable<StatModifier> modifiers) 
         {
-            InitializeBaseValue(_baseValue, baseValue);
+            InitializeBase(_base, baseValue);
 
             _modifiers = new(modifiers);
 
@@ -43,19 +43,19 @@ namespace M320.Core.Stats
         }
         public Stat(float baseValue)
         {
-            InitializeBaseValue(_baseValue, baseValue);
+            InitializeBase(_base, baseValue);
 
             _value = baseValue;
         }
 
-        private void InitializeBaseValue(Reactive<float> baseValue, float value) 
+        private void InitializeBase(Reactive<float> baseValue, float value) 
         {
             baseValue = value;
             baseValue.Changed += (p, c) =>
             {
                 IsDirty = true;
 
-                BaseValueChanged?.Invoke(p, c);
+                BaseChanged?.Invoke(p, c);
             };
         }
 
@@ -97,7 +97,7 @@ namespace M320.Core.Stats
             }
 
             var previous = _value;
-            _value = BaseValue * (1f + percentSum) + flatSum;
+            _value = Base * (1f + percentSum) + flatSum;
 
             ValueRecaluated?.Invoke(previous, _value);
         }

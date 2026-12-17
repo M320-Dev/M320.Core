@@ -1,12 +1,11 @@
 using M320.Core.Delegates;
-using System;
 using System.Collections.Generic;
 
 namespace M320.Core.Stats
 {
     public sealed class StatInt : Stat
     {
-        new public int BaseValue => (int)base.BaseValue;
+        new public int Base => (int)base.Base;
 
         new public event ChangeHandler<int> ValueRecaluated;
 

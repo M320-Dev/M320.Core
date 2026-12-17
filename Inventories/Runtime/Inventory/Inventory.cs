@@ -1,3 +1,4 @@
+using M320.Core.Delegates;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -12,7 +13,7 @@ namespace M320.Core.Inventories
 
         public event Action<TKey, TValue> Registered;
         public event Action<TKey, TValue> Unregistered;
-        public event Action<TKey, TValue, TValue> Changed;
+        public event ChangeHandler<TKey, TValue> Changed;
 
         #endregion
 
