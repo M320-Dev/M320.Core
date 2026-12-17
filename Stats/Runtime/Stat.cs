@@ -34,7 +34,7 @@ namespace M320.Core.Stats
             : this(baseValue, (IEnumerable<StatModifier>)modifiers) { }
         public Stat(float baseValue, IEnumerable<StatModifier> modifiers) 
         {
-            InitializeBase(_base, baseValue);
+            _base = InitializeBase(baseValue);
 
             _modifiers = new(modifiers);
 
@@ -43,20 +43,23 @@ namespace M320.Core.Stats
         }
         public Stat(float baseValue)
         {
-            InitializeBase(_base, baseValue);
+            _base = InitializeBase(baseValue);
 
             _value = baseValue;
         }
 
-        private void InitializeBase(Reactive<float> baseValue, float value) 
+        private Reactive<float> InitializeBase(float baseValue) 
         {
-            baseValue = value;
-            baseValue.Changed += (p, c) =>
+            Reactive<float> reactive = baseValue;
+
+            reactive.Changed += (p, c) =>
             {
                 IsDirty = true;
 
                 BaseChanged?.Invoke(p, c);
             };
+
+            return reactive;
         }
 
         #endregion
