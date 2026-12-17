@@ -1,3 +1,4 @@
+using M320.Core.Values;
 using System;
 
 namespace M320.Core.Inventories
@@ -20,47 +21,56 @@ namespace M320.Core.Inventories
         public int Change(T countable, int amount)
         {
             if (amount == 0) return 0;
-            else if (amount > 0) return Add(countable, amount);
+
+            if (amount > 0) return Add(countable, amount);
 
             amount = amount == int.MinValue ? int.MaxValue : -amount;
             return -Subtract(countable, amount);
         }
         public int Add(T countable, int amount)
         {
-            if (amount <= 0) return 0;
+            if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
+
+            if (amount == 0) return 0;
 
             if (_entries.TryGetValue(countable, out int count))
             {
-                amount = Math.Min(amount, int.MaxValue - count);
-                if (amount == 0) return 0;
+                int previousCount = count;
 
-                int desiredCount = count + amount;
-                _entries[countable] = desiredCount;
+                if (!BoundedValueUtility.Add(ref count, amount, int.MaxValue, out int added)) return 0;
 
-                Added?.Invoke(countable, count, desiredCount);
+                _entries[countable] = count;
+
+                Added?.Invoke(countable, previousCount, count);
+
+                return added;
             }
-            else Register(countable, amount);
+
+            Register(countable, amount);
 
             return amount;
         }
         public int Subtract(T countable, int amount)
         {
-            if (amount <= 0) return 0;
+            if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
+
+            if (amount == 0) return 0;
             if (!_entries.TryGetValue(countable, out int count)) return 0;
             if (count == 0) return 0;
 
-            amount = Math.Min(amount, count);
-            int desiredCount = count - amount;
+            int previousCount = count;
 
-            if (desiredCount == 0 && !RetainEmptyEntries) Unregister(countable);
-            else
+            if (!BoundedValueUtility.Subtract(ref count, amount, 0, out int subtracted)) return 0;
+
+            if (count == 0 && !RetainEmptyEntries) Unregister(countable);
+            else 
             {
-                _entries[countable] = desiredCount;
+                _entries[countable] = count;
 
-                Subtracted?.Invoke(countable, count, desiredCount);
+                Subtracted?.Invoke(countable, previousCount, count);
             }
 
-            return amount;
+            return subtracted;
         }
 
         public override bool Register(T countable, int count)

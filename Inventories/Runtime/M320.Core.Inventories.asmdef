@@ -1,7 +1,9 @@
 {
     "name": "M320.Core.Inventories",
     "rootNamespace": "M320.Core.Inventories",
-    "references": [],
+    "references": [
+        "GUID:8fdb6dc5a7b47754f9feec8fdef5254b"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
